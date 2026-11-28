@@ -42,6 +42,11 @@ if ! flock -n 9; then
 fi
 
 DEST_DIR=$(env_get DB_BACKUP_REPO)
+# A relative DB_BACKUP_REPO is relative to this repo (for example ../spot-seek-bot-database)
+case "$DEST_DIR" in
+    /* | "") ;;
+    *) DEST_DIR="$SCRIPT_DIR/$DEST_DIR" ;;
+esac
 
 log "backup start"
 

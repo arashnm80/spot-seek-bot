@@ -319,7 +319,7 @@ itag 141 was not listed. No cookies.txt on disk. Nightly yt-dlp also got 251. Ex
 
 ## 12. Production wiring (implemented)
 
-Wired into `/root/Storage/spot-seek-bot` on 2026-08-20. **Do not start/restart/kill** `spotseek.py`, `spotseek_queue_handler.py`, or live spotDL processes from this work. Older instances may still be running until someone restarts them on purpose.
+Wired into `/root/Storage/personal-repos/spot-seek-bot` on 2026-08-20. **Do not start/restart/kill** `spotseek.py`, `spotseek_queue_handler.py`, or live spotDL processes from this work. Older instances may still be running until someone restarts them on purpose.
 
 What changed (no `/root/Temp` dependency):
 
@@ -332,5 +332,5 @@ What changed (no `/root/Temp` dependency):
 Exact download command (plus Spotify track URLs):
 
 ```text
-proxychains4 -f /etc/proxychains4.conf /root/Storage/spot-seek-bot/.venv/bin/spotdl --bitrate 320k --output {track-id}/ download …
+proxychains4 -f /etc/proxychains4.conf /root/Storage/personal-repos/spot-seek-bot/.venv/bin/spotdl --bitrate 320k --output {track-id}/ download …
 ```

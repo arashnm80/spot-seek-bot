@@ -1,4 +1,5 @@
 from queue_functions import *
+from health import start_watcher
 import time
 
 # Popular-first, then one-track-per-user round-robin.
@@ -38,6 +39,7 @@ if __name__ == "__main__":
                 "imported leftover text queues: "
                 f"{leftover['files']} files, {leftover['rows_added']} new rows"
             )
+        start_watcher()
         send_log_channel(
             "queue handler started",
             html_body="<h2>Queue handler</h2><p>Started (private-router pool 127.0.0.1:41080).</p>",

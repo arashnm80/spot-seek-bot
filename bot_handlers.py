@@ -366,7 +366,12 @@ def register_handlers(bot):
                 return
 
             print(f"1️⃣ before get_track_ids from spotify {first_link}")
-            matches = get_track_ids(first_link)
+            try:
+                matches = await asyncio.to_thread(get_track_ids, first_link)
+            except SpotifyNotFoundError:
+                await bot.send_message(message.chat.id, private_playlist_message)
+                log(f"{bot_name} log:\n🔒 private or missing playlist from user: {message.chat.id}")
+                return
             print(f"2️⃣ after get_track_ids from spotify {first_link}")
             
             # more than 1000 tracks
@@ -474,7 +479,7 @@ def register_handlers(bot):
         album_id = call.data.split("_", 1)[1]
         await bot.answer_callback_query(call.id, "Opening album…")
         try:
-            matches = get_track_ids(f"https://open.spotify.com/album/{album_id}")
+            matches = await asyncio.to_thread(get_track_ids, f"https://open.spotify.com/album/{album_id}")
         except Exception as e:
             log_exception("error fetching album from search", e)
             await bot.send_message(call.message.chat.id, unsuccessful_process_message)

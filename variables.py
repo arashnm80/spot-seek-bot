@@ -139,6 +139,10 @@ search_cache_ttl_seconds = 30 * 24 * 3600
 queue_log_flush_tracks = 50
 queue_log_flush_seconds = 900
 
+# Spotify Premium watcher (health.py): normal interval, and a shorter one after a bad result.
+spotify_health_interval_seconds = 6 * 3600
+spotify_health_recheck_seconds = 3600
+
 # paths
 received_links_folder_path = "./received_links"
 
@@ -229,6 +233,10 @@ But you can try another link or use the bot again after some time, it might help
 abnormal_behavior_message = " log:\nNo matches found.\
 this line should not happen in normal behavior\
 becuase it is already checked with regex, if happens is a bug."
+
+private_playlist_message = """I can't open this playlist. It is private, deleted, or made by Spotify only for you (like Discover Weekly).
+
+If it's your own playlist, make it public in Spotify and send the link again. For a playlist Spotify made for you, copy its songs into a new public playlist and send that link."""
 
 more_than_1000_tracks_message = "Bot can't download playlists more than 1000 tracks at the moment.\
 This feature will be added later."

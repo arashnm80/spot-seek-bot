@@ -14,6 +14,10 @@ from log import *
 # Spotify Web API credentials live in private-router (diamond Premium account).
 
 
+class SpotifyNotFoundError(RuntimeError):
+    """Spotify shows this item to nobody but its owner, or it was deleted."""
+
+
 def _router_headers():
     if not private_router_token:
         raise RuntimeError("PRIVATE_ROUTER_TOKEN is not set")
@@ -25,7 +29,8 @@ def _router_post(path, payload, timeout=60):
     response = requests.post(url, headers=_router_headers(), json=payload, timeout=timeout)
     if not response.ok:
         detail = response.text[:500]
-        raise RuntimeError(f"private-router {path} -> {response.status_code}: {detail}")
+        error = SpotifyNotFoundError if response.status_code == 404 else RuntimeError
+        raise error(f"private-router {path} -> {response.status_code}: {detail}")
     return response.json()
 
 

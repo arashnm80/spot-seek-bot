@@ -7,6 +7,7 @@ import traceback
 import requests
 from logging.handlers import RotatingFileHandler
 
+from health import status_line
 from variables import log_bot_url, log_channel_id, queue_log_flush_tracks, queue_log_flush_seconds
 
 # Telegram channel is a short human summary. Full detail goes to logs/*.log.
@@ -109,10 +110,14 @@ def _post_log_api(method, payload, as_json=True):
 
 
 def send_log_channel(text, html_body=None):
-    """One Telegram message to the log channel. Never raises; waits on 429."""
+    """One Telegram message to the log channel. Never raises; waits on 429.
+
+    The Spotify health line is always the last line.
+    """
+    footer = status_line()
     print(50 * "-", text)
     file_logger.info("telegram: %s", text)
-    rich_html = html_body or _plain_to_html(text)
+    rich_html = (html_body or _plain_to_html(text)) + f"<p>{_esc(footer)}</p>"
     try:
         rich = _post_log_api(
             "sendRichMessage",
@@ -125,7 +130,7 @@ def send_log_channel(text, html_body=None):
             "sendMessage",
             {
                 "chat_id": log_channel_id,
-                "text": _legacy_html(text),
+                "text": f"{_legacy_html(text)}\n\n{_esc(footer)}",
                 "parse_mode": "HTML",
                 "disable_web_page_preview": True,
             },
@@ -140,7 +145,7 @@ def send_log_channel(text, html_body=None):
             return
         plain = _post_log_api(
             "sendMessage",
-            {"chat_id": log_channel_id, "text": text},
+            {"chat_id": log_channel_id, "text": f"{text[:3900]}\n\n{footer}"},
             as_json=False,
         )
         if plain is None or plain.status_code != 200:

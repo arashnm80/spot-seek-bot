@@ -67,6 +67,7 @@ add this text to crontab (change with the path you've cloned repository):
 - I've set log channel and database channel for the bot. It stores every downloaded song in database channel and use it as a storage and prints logs from everything to log channel (errors, user messags, ...)
 - We use spotify api to get tracks from a valid link so you should sign up in https://developer.spotify.com/ and get your own token.
 - All mp3 files are downloaded with high 320k quality.
+- `health.py` checks every 6 hours (every hour after a bad result) whether the Spotify API still works and whether the Premium of the developer app's owner has expired. Every log channel message ends with the result. It runs inside the queue handler; check by hand with `venv/bin/python health.py`.
 
 ## csv files columns guide
 - Note: starting template of each csv should be headers and **one empty new line** after them

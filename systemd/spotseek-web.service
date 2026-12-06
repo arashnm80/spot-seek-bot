@@ -1,0 +1,18 @@
+# Install: ln -sf <this file> /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now spotseek-web
+[Unit]
+Description=SpotSeek web app (port 3006)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/Storage/personal-repos/spot-seek-bot
+ExecStart=/root/Storage/personal-repos/spot-seek-bot/venv/bin/python3 -m uvicorn spotseek:app --host 127.0.0.1 --port 3006
+Environment=PATH=/root/Storage/personal-repos/spot-seek-bot/venv/bin:/root/Storage/personal-repos/spot-seek-bot/.venv/bin:/root/.deno/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=MALLOC_ARENA_MAX=2
+MemoryHigh=250M
+MemoryMax=400M
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

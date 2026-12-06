@@ -48,6 +48,13 @@ pip install -r requirements.txt
 ```
 chmod +x restart_spotseek.sh restart_spotseek_queue_handler.sh backup_db_to_github.sh
 ```
+install the systemd units (they cap memory and restart a crashed service); the restart scripts call them:
+```
+ln -sf $PWD/systemd/spotseek-web.service $PWD/systemd/spotseek-queue-handler.service /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now spotseek-web
+```
+The queue handler is not enabled at boot: cron starts it after a delay so private-router's exits are up first.
+
 add this text to crontab (change with the path you've cloned repository):
 ```
 # spotseek

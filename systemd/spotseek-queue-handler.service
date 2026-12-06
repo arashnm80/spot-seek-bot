@@ -1,0 +1,22 @@
+# Install: ln -sf <this file> /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now spotseek-queue-handler
+# MemoryMax counts the handler and the spotdl download it starts. Above MemoryHigh the process is
+# slowed and reclaimed; above MemoryMax it is killed and started again, so a leak cannot take the machine down.
+[Unit]
+Description=SpotSeek queue handler (one spotdl download at a time)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/Storage/personal-repos/spot-seek-bot
+ExecStart=/root/Storage/personal-repos/spot-seek-bot/venv/bin/python3 spotseek_queue_handler.py
+# spotdl (.venv) and yt-dlp's JavaScript runtime (Deno) are found through PATH.
+Environment=PATH=/root/Storage/personal-repos/spot-seek-bot/venv/bin:/root/Storage/personal-repos/spot-seek-bot/.venv/bin:/root/.deno/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=MALLOC_ARENA_MAX=2
+MemoryHigh=900M
+MemoryMax=1200M
+# The script ends normally after an error it has logged, so "always" is what keeps the queue running.
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
